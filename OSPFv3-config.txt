@@ -1,0 +1,146 @@
+OSPFv6
+
+R1
+enable
+configure terminal
+ipv6 unicast-routing
+hostname R1
+interface e0/0
+ipv6 enable
+ipv6 address 2001:1234::1/64
+no shutdown
+exit
+
+R2
+enable
+configure terminal
+ipv6 unicast-routing
+hostname R2
+interface e0/0
+ipv6 enable
+ipv6 address 2001:1234::2/64
+no shutdown
+exit
+interface e0/1
+ipv6 enable
+ipv6 address 2001:5678::1/64
+no shutdown
+exit
+
+R3
+enable
+configure terminal
+ipv6 unicast-routing
+hostname R3
+interface e0/0
+ipv6 enable
+ipv6 address 2001:5678::2/64
+no shutdown
+exit
+interface e0/1
+ipv6 enable
+ipv6 address 2001:9abc::1/64
+no shutdown
+exit
+
+R4
+enable
+configure terminal
+ipv6 unicast-routing
+hostname R4
+interface e0/0
+ipv6 enable
+ipv6 address 2001:9abc::2/64
+no shutdown
+exit
+interface e0/1
+ipv6 enable
+ipv6 address 2001:1234:1::1/64
+no shutdown
+exit
+
+R5
+enable
+configure terminal
+ipv6 unicast-routing
+hostname R5
+interface e0/0
+ipv6 enable
+ipv6 address 2001:1234:1::2/64
+no shutdown
+exit
+interface e0/1
+ipv6 enable
+ipv6 address 2001:5678:1::1/64
+no shutdown
+exit
+
+R6
+enable
+configure terminal
+ipv6 unicast-routing
+hostname R6
+interface e0/0
+ipv6 enable
+ipv6 address 2001:5678:1::2/64
+no shutdown
+exit
+
+____________________________________
+
+OSPF Configuration
+
+R1
+router ospfv3 10
+router-id 1.1.1.1
+exit
+interface e0/0
+ospfv3 10 ipv6 area 1
+
+R2
+router ospfv3 10
+router-id 2.2.2.2
+exit
+interface e0/0
+ospfv3 10 ipv6 area 1
+exit
+interface e0/1
+ospfv3 10 ipv6 area 0
+
+R3
+router ospfv3 10
+router-id 3.3.3.3
+exit
+interface e0/0
+ospfv3 10 ipv6 area 0
+exit
+interface e0/1
+ospfv3 10 ipv6 area 0
+
+R4
+router ospfv3 10
+router-id 4.4.4.4
+exit
+interface e0/0
+ospfv3 10 ipv6 area 0
+exit
+interface e0/1
+ospfv3 10 ipv6 area 0
+
+R5
+router ospfv3 10
+router-id 5.5.5.5
+exit
+interface e0/0
+ospfv3 10 ipv6 area 0
+exit
+interface e0/1
+ospfv3 10 ipv6 area 2
+
+R6
+router ospfv3 10
+router-id 6.6.6.6
+exit
+interface e0/0
+ospfv3 10 ipv6 area 2
+exit
